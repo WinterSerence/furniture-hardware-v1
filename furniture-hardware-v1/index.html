@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <!--
+        家具五金配置辅助选择系统 V1.0
+        主HTML文件
+        
+        本文件包含系统的所有页面结构：
+        - 首页
+        - 参数输入页
+        - 推荐结果页
+        - 方案对比页
+        - 五金知识页
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="家具五金配置辅助选择系统 - 专业的家具五金配置推荐工具">
+    <meta name="keywords" content="家具五金,合页,滑轨,拉手,连接件,配置推荐">
+    <meta name="author" content="家具五金配置辅助选择系统">
+    <title>家具五金配置辅助选择系统 V1.0</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ============================================
+         应用容器
+         ============================================ -->
+    <div class="app-container">
+        
+        <!-- ============================================
+             顶部导航栏
+             ============================================ -->
+        <nav class="navbar">
+            <div class="navbar-content">
+                <!-- 品牌标识 -->
+                <div class="navbar-brand">
+                    <div class="navbar-logo">五</div>
+                    <div>
+                        <div class="navbar-title">家具五金配置辅助选择系统</div>
+                        <div class="navbar-subtitle">V1.0</div>
+                    </div>
+                </div>
+                
+                <!-- 导航菜单 -->
+                <ul class="navbar-nav">
+                    <li class="nav-link active" data-page="home">首页</li>
+                    <li class="nav-link" data-page="input">参数输入</li>
+                    <li class="nav-link" data-page="result">推荐结果</li>
+                    <li class="nav-link" data-page="compare">方案对比</li>
+                    <li class="nav-link" data-page="knowledge">五金知识</li>
+                </ul>
+            </div>
+        </nav>
+        
+        <!-- ============================================
+             主内容区域
+             ============================================ -->
+        <main class="main-content">
+            
+            <!-- ============================================
+                 首页
+                 ============================================ -->
+            <div id="home" class="page active">
+                <div class="home-page">
+                    <!-- 首页头部 -->
+                    <div class="home-hero">
+                        <h1>家具五金配置辅助选择系统</h1>
+                        <p>专业的家具五金配置推荐工具，根据您的需求智能推荐最佳五金方案，助力家具设计与工程配置</p>
+                        <div class="home-actions">
+                            <button class="btn btn-primary btn-lg" onclick="navigateTo('input')">
+                                <span>开始配置</span>
+                            </button>
+                            <button class="btn btn-outline btn-lg" onclick="navigateTo('knowledge')">
+                                <span>了解五金知识</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- 功能卡片 -->
+                    <div class="feature-cards">
+                        <div class="feature-card" onclick="navigateTo('input')">
+                            <div class="feature-card-icon">📝</div>
+                            <h3>参数输入</h3>
+                            <p>输入家具类型、尺寸、承重需求等参数，系统将根据您的需求进行智能分析</p>
+                        </div>
+                        <div class="feature-card" onclick="navigateTo('result')">
+                            <div class="feature-card-icon">🎯</div>
+                            <h3>智能推荐</h3>
+                            <p>基于规则评分算法，为您推荐最适合的五金配置方案，包含主推和备选方案</p>
+                        </div>
+                        <div class="feature-card" onclick="navigateTo('compare')">
+                            <div class="feature-card-icon">📊</div>
+                            <h3>方案对比</h3>
+                            <p>对比经济型、标准型、高配型三种方案，帮助您做出最佳选择</p>
+                        </div>
+                        <div class="feature-card" onclick="navigateTo('knowledge')">
+                            <div class="feature-card-icon">📚</div>
+                            <h3>五金知识</h3>
+                            <p>全面的五金知识库，包含各类五金的特点、适用场景和安装说明</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 系统特点 -->
+                    <div class="system-features">
+                        <h2>系统特点</h2>
+                        <div class="features-grid">
+                            <div class="feature-item">
+                                <div class="feature-item-icon">✓</div>
+                                <div class="feature-item-text">支持衣柜、书柜、鞋柜、床头柜、书桌、电视柜、储物柜等多种家具类型</div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-item-icon">✓</div>
+                                <div class="feature-item-text">涵盖合页、滑轨、拉手、连接件、辅助五金五大类五金产品</div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-item-icon">✓</div>
+                                <div class="feature-item-text">智能推荐算法，根据多维度参数综合评分</div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-item-icon">✓</div>
+                                <div class="feature-item-text">提供详细推荐理由、安装注意事项和风险提示</div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-item-icon">✓</div>
+                                <div class="feature-item-text">支持经济型、标准型、高配型三种预算方案对比</div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-item-icon">✓</div>
+                                <div class="feature-item-text">纯前端实现，无需联网，数据安全可靠</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ============================================
+                 参数输入页
+                 ============================================ -->
+            <div id="input" class="page">
+                <div class="input-page">
+                    <div class="page-header">
+                        <h2>参数输入</h2>
+                        <p>请填写家具配置参数，系统将根据您的需求推荐最佳五金方案</p>
+                    </div>
+                    
+                    <div class="form-container">
+                        <form id="configForm">
+                            <!-- 基本信息区块 -->
+                            <div class="form-section">
+                                <h3 class="form-section-title">基本信息</h3>
+                                <div class="form-grid">
+                                    <!-- 家具类型 -->
+                                    <div class="form-group">
+                                        <label class="form-label">
+                                            <span>家具类型</span>
+                                            <span class="required">*</span>
+                                        </label>
+                                        <select class="form-select" id="furnitureType" required>
+                                            <option value="">请选择家具类型</option>
+                                            <option value="衣柜">衣柜</option>
+                                            <option value="书柜">书柜</option>
+                                            <option value="鞋柜">鞋柜</option>
+                                            <option value="床头柜">床头柜</option>
+                                            <option value="书桌">书桌</option>
+                                            <option value="电视柜">电视柜</option>
+                                            <option value="储物柜">储物柜</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <!-- 结构形式 -->
+                                    <div class="form-group">
+                                        <label class="form-label">
+                                            <span>结构形式</span>
+                                            <span class="required">*</span>
+                                        </label>
+                                        <select class="form-select" id="structureType" required>
+                                            <option value="">请选择结构形式</option>
+                                            <option value="平开门">平开门</option>
+                                            <option value="移门">移门</option>
+                                            <option value="翻门">翻门</option>
+                                            <option value="抽屉式">抽屉式</option>
+                                            <option value="开放式">开放式</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 尺寸信息区块 -->
+                            <div class="form-section">
+                                <h3 class="form-section-title">尺寸信息</h3>
+                                <div class="form-grid">
+                                    <!-- 柜体尺寸 -->
+                                    <div class="form-group form-group-full">
+                                        <label class="form-label">柜体尺寸</label>
+                                        <div class="size-input-group">
+                                            <div class="form-group">
+                                                <label class="form-label">宽度</label>
+                                                <div class="size-input-wrapper">
+                                                    <input type="number" class="form-input" id="cabinetWidth" placeholder="如：1800" min="200" max="3000">
+                                                    <span class="size-unit">mm</span>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label">高度</label>
+                                                <div class="size-input-wrapper">
+                                                    <input type="number" class="form-input" id="cabinetHeight" placeholder="如：2200" min="200" max="3000">
+                                                    <span class="size-unit">mm</span>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label">深度</label>
+                                                <div class="size-input-wrapper">
+                                                    <input type="number" class="form-input" id="cabinetDepth" placeholder="如：600" min="100" max="1000">
+                                                    <span class="size-unit">mm</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- 板材厚度 -->
+                                    <div class="form-group">
+                                        <label class="form-label">板材厚度</label>
+                                        <select class="form-select" id="boardThickness">
+                                            <option value="">请选择板材厚度</option>
+                                            <option value="15">15mm</option>
+                                            <option value="18" selected>18mm</option>
+                                            <option value="22">22mm</option>
+                                            <option value="25">25mm</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 门板与抽屉区块 -->
+                            <div class="form-section">
+                                <h3 class="form-section-title">门板与抽屉</h3>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">门板数量</label>
+                                        <input type="number" class="form-input" id="doorCount" placeholder="请输入门板数量" min="0" max="10" value="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">抽屉数量</label>
+                                        <input type="number" class="form-input" id="drawerCount" placeholder="请输入抽屉数量" min="0" max="20" value="0">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 使用需求区块 -->
+                            <div class="form-section">
+                                <h3 class="form-section-title">使用需求</h3>
+                                <div class="form-grid">
+                                    <!-- 承重等级 -->
+                                    <div class="form-group">
+                                        <label class="form-label">
+                                            <span>承重等级</span>
+                                            <span class="required">*</span>
+                                        </label>
+                                        <div class="radio-group" id="loadLevel">
+                                            <label class="radio-item" data-value="低">
+                                                <input type="radio" name="loadLevel" value="低">
+                                                <span class="radio-mark"></span>
+                                                <span class="radio-text">低</span>
+                                            </label>
+                                            <label class="radio-item active" data-value="中">
+                                                <input type="radio" name="loadLevel" value="中" checked>
+                                                <span class="radio-mark"></span>
+                                                <span class="radio-text">中</span>
+                                            </label>
+                                            <label class="radio-item" data-value="高">
+                                                <input type="radio" name="loadLevel" value="高">
+                                                <span class="radio-mark"></span>
+                                                <span class="radio-text">高</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- 使用频率 -->
+                                    <div class="form-group">
+                                        <label class="form-label">
+                                            <span>使用频率</span>
+                                            <span class="required">*</span>
+                                        </label>
+                                        <div class="radio-group" id="frequency">
+                                            <label class="radio-item" data-value="低">
+                                                <input type="radio" name="frequency" value="低">
+                                                <span class="radio-mark"></span>
+                                                <span class="radio-text">低</span>
+                                            </label>
+                                            <label class="radio-item active" data-value="中">
+                                                <input type="radio" name="frequency" value="中" checked>
+                                                <span class="radio-mark"></span>
+                                                <span class="radio-text">中</span>
+                                            </label>
+                                            <label class="radio-item" data-value="高">
+                                                <input type="radio" name="frequency" value="高">
+                                                <span class="radio-mark"></span>
+                                                <span class="radio-text">高</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- 预算等级 -->
+                                    <div class="form-group">
+                                        <label class="form-label">
+                                            <span>预算等级</span>
+                                            <span class="required">*</span>
+                                        </label>
+                                        <div class="radio-group" id="budgetLevel">
+                                            <label class="radio-item" data-value="经济型">
+                                                <input type="radio" name="budgetLevel" value="经济型">
+                                                <span class="radio-mark"></span>
+                                                <span class="radio-text">经济型</span>
+                                            </label>
+                                            <label class="radio-item active" data-value="标准型">
+                                                <input type="radio" name="budgetLevel" value="标准型" checked>
+                                                <span class="radio-mark"></span>
+                                                <span class="radio-text">标准型</span>
+                                            </label>
+                                            <label class="radio-item" data-value="高配型">
+                                                <input type="radio" name="budgetLevel" value="高配型">
+                                                <span class="radio-mark"></span>
+                                                <span class="radio-text">高配型</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 特殊需求区块 -->
+                            <div class="form-section">
+                                <h3 class="form-section-title">特殊需求</h3>
+                                <div class="form-grid">
+                                    <!-- 静音需求 -->
+                                    <div class="form-group">
+                                        <label class="form-label">静音需求</label>
+                                        <div class="radio-group" id="silenceNeed">
+                                            <label class="radio-item" data-value="是">
+                                                <input type="radio" name="silenceNeed" value="是">
+                                                <span class="radio-mark"></span>
+                                                <span class="radio-text">是</span>
+                                            </label>
+                                            <label class="radio-item active" data-value="否">
+                                                <input type="radio" name="silenceNeed" value="否" checked>
+                                                <span class="radio-mark"></span>
+                                                <span class="radio-text">否</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- 缓冲需求 -->
+                                    <div class="form-group">
+                                        <label class="form-label">缓冲需求</label>
+                                        <div class="radio-group" id="bufferNeed">
+                                            <label class="radio-item" data-value="是">
+                                                <input type="radio" name="bufferNeed" value="是">
+                                                <span class="radio-mark"></span>
+                                                <span class="radio-text">是</span>
+                                            </label>
+                                            <label class="radio-item active" data-value="否">
+                                                <input type="radio" name="bufferNeed" value="否" checked>
+                                                <span class="radio-mark"></span>
+                                                <span class="radio-text">否</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- 风格偏好 -->
+                                    <div class="form-group">
+                                        <label class="form-label">风格偏好</label>
+                                        <div class="radio-group" id="stylePreference">
+                                            <label class="radio-item" data-value="简约">
+                                                <input type="radio" name="stylePreference" value="简约">
+                                                <span class="radio-mark"></span>
+                                                <span class="radio-text">简约</span>
+                                            </label>
+                                            <label class="radio-item active" data-value="常规">
+                                                <input type="radio" name="stylePreference" value="常规" checked>
+                                                <span class="radio-mark"></span>
+                                                <span class="radio-text">常规</span>
+                                            </label>
+                                            <label class="radio-item" data-value="隐藏式">
+                                                <input type="radio" name="stylePreference" value="隐藏式">
+                                                <span class="radio-mark"></span>
+                                                <span class="radio-text">隐藏式</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 表单按钮 -->
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                                    <span>重置</span>
+                                </button>
+                                <button type="button" class="btn btn-primary btn-lg" onclick="generateRecommendation()">
+                                    <span>生成推荐方案</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ============================================
+                 推荐结果页
+                 ============================================ -->
+            <div id="result" class="page">
+                <div class="result-page">
+                    <div class="page-header">
+                        <h2>推荐结果</h2>
+                        <p>根据您的配置参数，系统为您推荐以下五金方案</p>
+                    </div>
+                    
+                    <!-- 结果摘要 -->
+                    <div class="result-summary" id="resultSummary">
+                        <h3>配置参数摘要</h3>
+                        <div class="summary-grid" id="summaryGrid">
+                            <!-- 动态填充 -->
+                        </div>
+                    </div>
+                    
+                    <!-- 主推荐方案 -->
+                    <div class="recommendation-section">
+                        <h3 class="section-title">主推荐方案</h3>
+                        <div class="primary-recommendation" id="primaryRecommendation">
+                            <!-- 动态填充 -->
+                        </div>
+                    </div>
+                    
+                    <!-- 备选方案 -->
+                    <div class="recommendation-section">
+                        <h3 class="section-title">备选方案</h3>
+                        <div class="alternative-recommendations" id="alternativeRecommendations">
+                            <!-- 动态填充 -->
+                        </div>
+                    </div>
+                    
+                    <!-- 五金分类推荐结果 -->
+                    <div class="recommendation-section">
+                        <h3 class="section-title">五金分类推荐</h3>
+                        <div id="hardwareCategoryResults">
+                            <!-- 动态填充 -->
+                        </div>
+                    </div>
+                    
+                    <!-- 推荐理由 -->
+                    <div class="reason-section" id="reasonSection">
+                        <h3 class="reason-title">
+                            <span>📋</span>
+                            <span>推荐理由</span>
+                        </h3>
+                        <ul class="reason-list" id="reasonList">
+                            <!-- 动态填充 -->
+                        </ul>
+                    </div>
+                    
+                    <!-- 安装注意事项 -->
+                    <div class="install-tips-section" id="installTipsSection">
+                        <h3 class="install-tips-title">
+                            <span>🔧</span>
+                            <span>安装注意事项</span>
+                        </h3>
+                        <ul class="tips-list" id="installTipsList">
+                            <!-- 动态填充 -->
+                        </ul>
+                    </div>
+                    
+                    <!-- 风险提示 -->
+                    <div class="warning-section" id="warningSection">
+                        <h3 class="warning-title">
+                            <span>⚠️</span>
+                            <span>风险提示</span>
+                        </h3>
+                        <ul class="warning-list" id="warningList">
+                            <!-- 动态填充 -->
+                        </ul>
+                    </div>
+                    
+                    <!-- 结果操作按钮 -->
+                    <div class="result-actions">
+                        <button class="btn btn-outline" onclick="navigateTo('input')">
+                            <span>返回修改</span>
+                        </button>
+                        <button class="btn btn-primary" onclick="navigateTo('compare')">
+                            <span>查看方案对比</span>
+                        </button>
+                        <button class="btn btn-success" onclick="printResult()">
+                            <span>🖨️ 打印配置结果</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ============================================
+                 方案对比页
+                 ============================================ -->
+            <div id="compare" class="page">
+                <div class="compare-page">
+                    <div class="page-header">
+                        <h2>方案对比</h2>
+                        <p>对比经济型、标准型、高配型三种方案的五金配置差异</p>
+                    </div>
+                    
+                    <div class="compare-container">
+                        <table class="compare-table" id="compareTable">
+                            <thead>
+                                <tr>
+                                    <th>五金类别</th>
+                                    <th class="compare-header economy">经济型方案</th>
+                                    <th class="compare-header standard">标准型方案</th>
+                                    <th class="compare-header premium">高配型方案</th>
+                                </tr>
+                            </thead>
+                            <tbody id="compareTableBody">
+                                <!-- 动态填充 -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="result-actions">
+                        <button class="btn btn-outline" onclick="navigateTo('result')">
+                            <span>返回推荐结果</span>
+                        </button>
+                        <button class="btn btn-success" onclick="printResult()">
+                            <span>🖨️ 打印配置结果</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ============================================
+                 五金知识页
+                 ============================================ -->
+            <div id="knowledge" class="page">
+                <div class="knowledge-page">
+                    <div class="page-header">
+                        <h2>五金知识库</h2>
+                        <p>了解各类五金产品的特点、适用场景和安装说明</p>
+                    </div>
+                    
+                    <!-- 知识导航 -->
+                    <div class="knowledge-nav" id="knowledgeNav">
+                        <div class="knowledge-nav-item active" data-category="all">全部</div>
+                        <div class="knowledge-nav-item" data-category="合页类">合页类</div>
+                        <div class="knowledge-nav-item" data-category="滑轨类">滑轨类</div>
+                        <div class="knowledge-nav-item" data-category="拉手类">拉手类</div>
+                        <div class="knowledge-nav-item" data-category="连接件类">连接件类</div>
+                        <div class="knowledge-nav-item" data-category="辅助五金类">辅助五金类</div>
+                    </div>
+                    
+                    <!-- 知识内容 -->
+                    <div class="knowledge-content" id="knowledgeContent">
+                        <!-- 动态填充 -->
+                    </div>
+                </div>
+            </div>
+            
+        </main>
+        
+        <!-- ============================================
+             页脚
+             ============================================ -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>家具五金配置辅助选择系统 V1.0 | 纯前端实现，数据安全可靠</p>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- 引入脚本文件 -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
